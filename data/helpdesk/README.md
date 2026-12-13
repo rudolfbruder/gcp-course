@@ -51,6 +51,8 @@ Running it again replaces only the `course_` tables and the files under `COURSE_
 
 ## Search by meaning
 
+Explained step by step in episode 7.
+
 The full seed also stores an **embedding** of each article's title and steps (the resolution)
 in `course_kb_articles.embedding`: 768 numbers from Gemini (`COURSE_EMBEDDING_MODEL`, default
 `gemini-embedding-001`) that stand for the meaning. Then BigQuery `VECTOR_SEARCH` finds the

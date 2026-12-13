@@ -1,4 +1,4 @@
-# 9. Agents with real data, memory, and several agents
+# 10. Agents with real data, memory, and several agents
 
 Tools that read our data, what an agent remembers, and agents working in a row.
 

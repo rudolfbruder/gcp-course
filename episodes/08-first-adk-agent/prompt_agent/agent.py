@@ -1,4 +1,4 @@
-"""Episode 7: the instruction lives in a Markdown file, reviewed and versioned like code.
+"""Episode 8: the instruction lives in a Markdown file, reviewed and versioned like code.
 
 Run from episodes/11-instructions-in-files:  adk run prompt_agent
 """

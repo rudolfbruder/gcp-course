@@ -1,4 +1,4 @@
-"""Episode 7: an agent with tools. Tools are plain Python functions.
+"""Episode 8: an agent with tools. Tools are plain Python functions.
 
 The model reads the function name, the parameters and the docstring to decide when to call it.
 Run from episodes/10-agent-with-tools:  adk run tools_agent

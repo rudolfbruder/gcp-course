@@ -1,4 +1,4 @@
-# 8. Debugging and testing agents
+# 9. Debugging and testing agents
 
 See what the agent does (`adk web`), and test it without the cloud.
 

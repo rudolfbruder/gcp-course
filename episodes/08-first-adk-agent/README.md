@@ -1,4 +1,4 @@
-# 7. First ADK agent, with tools and instructions in files
+# 8. First ADK agent, with tools and instructions in files
 
 The smallest agent, then tools, then the instruction moved into a file.
 

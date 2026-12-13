@@ -5,7 +5,7 @@ package `google-genai`, to show what the package does for us.
 
 ## Goal
 Viewers see what really goes over the wire (a URL, a token, JSON), and why we use the package
-anyway. ADK (episode 7) is built on the same package.
+anyway. ADK (episode 8) is built on the same package.
 
 ## What to show
 - **Part 1, plain web API:** an access token from our identity (episode 3), the URL built from
