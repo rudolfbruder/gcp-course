@@ -56,7 +56,15 @@ Running it again replaces only the `course_` tables and the files under `COURSE_
    attach your PowerPoints or documents, and paste the intranet links.
 3. Copilot rewrites the three JSON files in the format above.
 4. Run `python scripts/seed_helpdesk.py --check` and `python -m unittest`; fix what they report.
-5. Seed.
+5. Commit and push, then seed where the cloud is reachable.
+
+Where each step runs, when the laptop cannot reach the cloud project (as with Vista):
+
+| Step | Where |
+|---|---|
+| Copilot rewrites the JSON, `--check`, `python -m unittest` | Laptop (needs only `pydantic`, no login) |
+| Commit and push | Laptop |
+| `git pull`, then `python scripts/seed_helpdesk.py` | Workbench (JupyterLab terminal) |
 
 **Real company content stays inside the company.** Once the JSON has real articles, contacts or
 names, keep it only in the company's own repository (for example Azure Repos) and never push it
