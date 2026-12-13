@@ -1,21 +1,20 @@
 # 8. BigQuery from Python
 
 ## Goal
-Seed our own table with fake data, query it into pandas, write a table, keep tables as SQL migrations.
-No public datasets: we use the dataset we were given (we may not create datasets).
+Build a tiny project tracker in BigQuery: tables made by clicking, rows added with plain SQL,
+then the same from Python. No public datasets: we use the dataset we were given (we may not
+create datasets).
 
 ## What to show
-- **BigQuery in the sidebar**: browse datasets, preview a table, run a query, "Copy code for
-  DataFrame". From query to DataFrame in 3 clicks.
-- `%%bigquery` cell magic:
-```
-%%bigquery df
-SELECT * FROM `my-project.my_dataset.course_transactions` LIMIT 10
-```
-- The seeder: fill a `course_` table with fake rows in the existing dataset, safe to run again.
+- **Create tables in the console**: dataset, Create table, Empty table, Add field.
+- **INSERT by hand** in the query editor, then the table's Preview tab.
+- **BigQuery in the Workbench sidebar**: browse, preview, "Copy code for DataFrame".
 - `bigquery.Client()` with no login (episode 05).
-- Writing a DataFrame to a table.
-- KCT: `database/migrations/` and `./kct.sh migrate`.
+- Read into pandas; add and change rows from Python with **query parameters** (`@name`), never
+  by pasting values into SQL.
+- No automatic ids in BigQuery: next id = biggest id + 1 (fine for a course, not for many users).
+- `%%bigquery` cell magic.
+- Later: tables as SQL migrations (KCT: `database/migrations/` and `./kct.sh migrate`).
 
 ## Screenshots
 Screenshots: [Workbench codelab](https://codelabs.developers.google.com/vertex-workbench-intro), [Executor codelab](https://codelabs.developers.google.com/vertex_notebook_executor) (older console, JupyterLab looks the same).
@@ -26,8 +25,9 @@ Needs episodes: 05, 06.
 
 Read in this order:
 
-1. [`01_seed.py`](01_seed.py): The seeder. Checks that the dataset `COURSE_BQ_DATASET` exists and fills the table `course_transactions` with 200 fake transactions. Run it first; safe to run again.
-2. [`02_query_to_pandas.py`](02_query_to_pandas.py): A query into a DataFrame (totals per country).
-3. [`03_write_table.py`](03_write_table.py): A DataFrame back into a new table, `course_monthly_summary`.
-4. [`04_magic_in_notebook.md`](04_magic_in_notebook.md): The same query as step 2, with `%%bigquery` in a notebook.
-5. [`05_cleanup.py`](05_cleanup.py): Deletes the two `course_` tables when you are done (asks first). The dataset stays.
+1. [`01_create_tables.md`](01_create_tables.md): Create `course_projects` and `course_tasks` by clicking in the console (or with the SQL shown there).
+2. [`02_insert_rows.sql`](02_insert_rows.sql): Add a few projects and tasks by hand, and read them back. Paste into the console query editor.
+3. [`03_list_projects.py`](03_list_projects.py): The same read from Python, into a DataFrame.
+4. [`04_add_project.py`](04_add_project.py): Add a project from Python, with query parameters.
+5. [`05_finish_task.py`](05_finish_task.py): Change a row: mark a task as done.
+6. [`06_magic_in_notebook.md`](06_magic_in_notebook.md): The step 3 query with `%%bigquery`, and how to clean up.
