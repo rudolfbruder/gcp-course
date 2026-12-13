@@ -14,4 +14,6 @@ Screenshots: [Workbench codelab](https://codelabs.developers.google.com/vertex-w
 
 ## Examples
 
-- [`hello.py`](hello.py)
+Read in this order:
+
+1. [`01_hello.py`](01_hello.py): The first program. Needs nothing.

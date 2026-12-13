@@ -79,6 +79,10 @@ Use only obviously fake values on video (`GOOGLE_API_KEY=fake-key-for-demo`).
 
 ## Examples
 
-- [`read_secret.py`](read_secret.py)
-- [`settings.py`](settings.py)
-- [`with_dotenv.py`](with_dotenv.py)
+Needs episodes: 05 (login).
+
+Read in this order:
+
+1. [`01_with_dotenv.py`](01_with_dotenv.py): The simplest way: `.env` into `os.environ`. Needs the root `.env`.
+2. [`02_settings.py`](02_settings.py): The same settings, typed and checked at start (pydantic-settings).
+3. [`03_read_secret.py`](03_read_secret.py): A secret from Secret Manager. Needs the identity from episode 05 and a secret in the project.

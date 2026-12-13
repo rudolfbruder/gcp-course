@@ -6,5 +6,8 @@
 
 ## Examples
 
-- [`tools_agent/__init__.py`](tools_agent/__init__.py)
-- [`tools_agent/agent.py`](tools_agent/agent.py)
+Needs episodes: 04.
+
+Read in this order:
+
+1. [`tools_agent/agent.py`](tools_agent/agent.py): The tools (plain functions) and the agent that uses them. Builds on episode 04.

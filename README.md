@@ -14,7 +14,7 @@ In Workbench, login is automatic (episode 05). On a laptop: `gcloud auth applica
 
 ## Episodes
 
-One folder per episode in `episodes/`: notes in `README.md`, example scripts next to it.
+One folder per episode in `episodes/`: notes in `README.md`, example scripts next to it, numbered in reading order (`01_`, `02_`, ...). Agent folders keep plain names, because ADK and Python imports need them; each README says where they fit. Each README also says which earlier episodes it needs.
 
 ### Done or planned
 

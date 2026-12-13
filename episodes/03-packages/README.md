@@ -11,4 +11,6 @@ Install packages and know where they go.
 
 ## Examples
 
-- [`check_packages.py`](check_packages.py)
+Read in this order:
+
+1. [`01_check_packages.py`](01_check_packages.py): Shows which course packages are installed. Run after the repository setup (root `README.md`: `.venv`, `requirements.txt`, `.env`).

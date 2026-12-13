@@ -9,5 +9,9 @@ Call Gemini directly before using a framework, so viewers see what ADK adds.
 
 ## Examples
 
-- [`gemini_call.py`](gemini_call.py)
-- [`structured_output.py`](structured_output.py)
+Needs episodes: 05, 06.
+
+Read in this order:
+
+1. [`01_gemini_call.py`](01_gemini_call.py): One call to Gemini. Needs `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` (episodes 05, 06).
+2. [`02_structured_output.py`](02_structured_output.py): Builds on step 1: the answer as a pydantic object.

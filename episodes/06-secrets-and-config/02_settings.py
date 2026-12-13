@@ -3,11 +3,15 @@
 Reads the environment and the .env file. A missing COURSE_BUCKET stops the program at once,
 with a clear message, instead of failing later somewhere deep in the code.
 """
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_ENV = Path(__file__).resolve().parents[2] / ".env"   # the .env at the top of the repository
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="COURSE_", extra="ignore")
+    model_config = SettingsConfigDict(env_file=ROOT_ENV, env_prefix="COURSE_", extra="ignore")
 
     bucket: str
     bq_dataset: str = "course"

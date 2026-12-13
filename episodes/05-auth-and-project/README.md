@@ -66,5 +66,9 @@ client = genai.Client(vertexai=True, project="my-vista-project", location="europ
 
 ## Examples
 
-- [`whoami.py`](whoami.py)
-- [`whoami.sh`](whoami.sh)
+Needs episodes: 03 (packages).
+
+Read in this order:
+
+1. [`01_whoami.py`](01_whoami.py): Who the Python libraries think you are (Application Default Credentials).
+2. [`02_whoami.sh`](02_whoami.sh): Who `gcloud` thinks you are. Compare with step 1: they can differ on a laptop.

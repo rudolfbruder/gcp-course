@@ -10,4 +10,8 @@ List a bucket, download a file, upload results.
 
 ## Examples
 
-- [`storage_basics.py`](storage_basics.py)
+Needs episodes: 05, 06.
+
+Read in this order:
+
+1. [`01_storage_basics.py`](01_storage_basics.py): List, upload, download. Needs `COURSE_BUCKET` in `.env` (episode 06).

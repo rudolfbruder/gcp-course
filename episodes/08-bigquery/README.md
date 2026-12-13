@@ -20,6 +20,10 @@ Screenshots: [Workbench codelab](https://codelabs.developers.google.com/vertex-w
 
 ## Examples
 
-- [`magic_in_notebook.md`](magic_in_notebook.md)
-- [`query_to_pandas.py`](query_to_pandas.py)
-- [`write_table.py`](write_table.py)
+Needs episodes: 05, 06.
+
+Read in this order:
+
+1. [`01_query_to_pandas.py`](01_query_to_pandas.py): A query into a DataFrame. Needs only the login (episode 05).
+2. [`02_write_table.py`](02_write_table.py): A DataFrame into a table. Needs `COURSE_BQ_DATASET` in `.env`; the dataset must exist.
+3. [`03_magic_in_notebook.md`](03_magic_in_notebook.md): The same query as step 1, with `%%bigquery` in a notebook.

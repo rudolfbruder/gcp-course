@@ -5,6 +5,9 @@
 
 ## Examples
 
-- [`prompt_agent/__init__.py`](prompt_agent/__init__.py)
-- [`prompt_agent/agent.py`](prompt_agent/agent.py)
-- [`prompts/prompt_agent.md`](prompts/prompt_agent.md)
+Needs episodes: 04.
+
+Read in this order:
+
+1. [`prompts/prompt_agent.md`](prompts/prompt_agent.md): The instruction, as a Markdown file.
+2. [`prompt_agent/agent.py`](prompt_agent/agent.py): The agent that reads it. Builds on episode 04.
