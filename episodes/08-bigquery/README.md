@@ -25,10 +25,5 @@ Needs episodes: 05, 06.
 
 Read in this order:
 
-1. [`01_create_tables.md`](01_create_tables.md): Create `course_projects` and `course_tasks` by clicking in the console (or with the SQL shown there).
-2. [`02_insert_rows.ipynb`](02_insert_rows.ipynb): Add projects and tasks with SQL from notebook cells (`client.query`), read them back into a DataFrame, and start over if needed.
-3. [`03_list_projects.py`](03_list_projects.py): The same read from a Python script, with `client.query()`.
-4. [`04_add_project.py`](04_add_project.py): Add a project from Python, with query parameters.
-5. [`05_finish_task.py`](05_finish_task.py): Change a row: mark a task as done.
-
-At the end, delete the two `course_` tables in the console (open the table, **Delete**). The dataset stays.
+1. [`01_create_tables.md`](01_create_tables.md): create `course_projects` and `course_tasks` by clicking in the console (or with the SQL shown there).
+2. [`02_bigquery.ipynb`](02_bigquery.ipynb): insert rows, read them into a DataFrame, add a project with parameters, mark a task done, start over; `%%bigquery` explained.

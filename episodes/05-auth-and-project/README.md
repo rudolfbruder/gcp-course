@@ -70,5 +70,4 @@ Needs episodes: 03 (packages).
 
 Read in this order:
 
-1. [`01_whoami.py`](01_whoami.py): Who the Python libraries think you are (Application Default Credentials).
-2. [`02_whoami.sh`](02_whoami.sh): Who `gcloud` thinks you are. Compare with step 1: they can differ on a laptop.
+1. [`auth.ipynb`](auth.ipynb): identity and project from Python and from `gcloud`; what a 403 means.

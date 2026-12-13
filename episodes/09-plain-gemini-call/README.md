@@ -13,5 +13,4 @@ Needs episodes: 05, 06.
 
 Read in this order:
 
-1. [`01_gemini_call.py`](01_gemini_call.py): One call to Gemini. Needs `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` (episodes 05, 06).
-2. [`02_structured_output.py`](02_structured_output.py): Builds on step 1: the answer as a pydantic object.
+1. [`gemini.ipynb`](gemini.ipynb): a plain call, then structured output into a pydantic object.

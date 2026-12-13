@@ -13,4 +13,4 @@ Install packages and know where they go.
 
 Read in this order:
 
-1. [`01_check_packages.py`](01_check_packages.py): Shows which course packages are installed. Run after the repository setup (root `README.md`: `.venv`, `requirements.txt`, `.env`).
+1. [`packages.ipynb`](packages.ipynb): install the course packages, restart, check versions.

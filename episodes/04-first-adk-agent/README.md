@@ -17,5 +17,5 @@ Needs episode 03 (packages). In Workbench the login is automatic (explained in e
 
 Read in this order:
 
-1. [`hello_agent/agent.py`](hello_agent/agent.py): The agent itself. Copy `hello_agent/.env.example` to `hello_agent/.env`, then `adk run hello_agent`.
-2. [`02_run_agent.py`](02_run_agent.py): Runs the same agent from Python or a notebook. Imports `hello_agent`, so read that first.
+1. [`hello_agent/agent.py`](hello_agent/agent.py): the agent. ADK needs it in a file (`adk run hello_agent`, `adk web`).
+2. [`first_agent.ipynb`](first_agent.ipynb): talk to the same agent from a notebook.

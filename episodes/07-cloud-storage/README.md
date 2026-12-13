@@ -14,4 +14,4 @@ Needs episodes: 05, 06.
 
 Read in this order:
 
-1. [`01_storage_basics.py`](01_storage_basics.py): List, upload, download. Needs `COURSE_BUCKET` in `.env` (episode 06).
+1. [`cloud_storage.ipynb`](cloud_storage.ipynb): list, upload, download.

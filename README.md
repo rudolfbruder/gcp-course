@@ -14,17 +14,17 @@ In Workbench, login is automatic (episode 05). On a laptop: `gcloud auth applica
 
 ## Running the examples
 
-- **In the terminal**: `python episodes/08-bigquery/03_list_projects.py`.
-- **In Jupyter**: paste the whole `.py` file into one cell and run it. The scripts have their
-  inputs as variables at the top (for example `NAME = ...`), so change them there.
-  One exception: `episodes/04-first-adk-agent/02_run_agent.py`: in a notebook, replace the last
-  line with `await ask("Hello!")`, because Jupyter already runs an async loop.
-- `.env` is found from the folder you are in, upwards, so start inside the repository.
-- Notebooks (`.ipynb`) open directly in JupyterLab.
+- Each episode has a notebook (`.ipynb`): open it in JupyterLab and run the cells from the top.
+  Inputs you may change are variables in capitals (for example `NAME = ...`).
+- ADK agents stay in `.py` files in their own folder (`hello_agent/agent.py`), because `adk run`
+  and `adk web` need them there; the notebook next to the folder talks to the agent.
+- `.env` is found from the notebook's folder upwards, so keep the notebooks inside the repository.
+- Before committing: **Edit > Clear All Outputs**, then save. Outputs can contain data.
+  `python -m unittest` fails when a committed notebook has outputs.
 
 ## Episodes
 
-One folder per episode in `episodes/`: notes in `README.md`, example scripts next to it, numbered in reading order (`01_`, `02_`, ...). Agent folders keep plain names, because ADK and Python imports need them; each README says where they fit. Each README also says which earlier episodes it needs.
+One folder per episode in `episodes/`: notes in `README.md`, a notebook next to it (agents in their own folder). Each README also says which earlier episodes it needs.
 
 ### Done or planned
 

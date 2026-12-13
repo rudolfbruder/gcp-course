@@ -16,4 +16,4 @@ Screenshots: [Workbench codelab](https://codelabs.developers.google.com/vertex-w
 
 Read in this order:
 
-1. [`01_hello.py`](01_hello.py): The first program. Needs nothing.
+1. [`hello_world.ipynb`](hello_world.ipynb): run cells, variables, restart the kernel.
