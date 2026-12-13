@@ -35,9 +35,6 @@ One folder per episode in `episodes/`: notes in `README.md`, notebooks next to i
 7. [Debugging and testing agents](episodes/07-debugging-and-testing-agents/): See what the agent does (`adk web`), and test it without the cloud.
 8. [Agents with real data, memory, and several agents](episodes/08-real-data-memory-multi-agent/): Tools that read our data, what an agent remembers, and agents working in a row.
 9. [Coding with AI: Copilot, skills, MCP, spec first](episodes/09-coding-with-ai/): Let an AI assistant write code with you, with the right instructions, skills and documentation.
-10. [From notebook to reusable code](episodes/10-notebook-to-code/): Move logic out of notebooks into modules that notebooks, scripts and tests all use. No deployment: we do not have an ING process for it yet.
-11. [Security, cost and guardrails in a bank](episodes/11-security-cost-guardrails/): What must never leave the platform, how to keep costs down, and checks that stop mistakes.
-12. [Capstone: mini-KCT end to end](episodes/12-capstone-mini-kct/): Everything together in one small project.
 
 Not in the course for now: **deployment** (Cloud Run, Agent Engine). We do not know the ING process for it yet.
 
