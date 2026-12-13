@@ -23,6 +23,13 @@ class HelpdeskDataTest(unittest.TestCase):
             self.assertIn("## Steps", text)
             self.assertIn("## Who can help", text)
 
+    def test_the_embedding_text_is_the_title_and_the_steps(self):
+        article = seed_helpdesk.load()[0][0]
+        text = seed_helpdesk.embedding_text(article)
+        self.assertTrue(text.startswith(article.title))
+        for step in article.steps:
+            self.assertIn(step, text)
+
 
 if __name__ == "__main__":
     unittest.main()

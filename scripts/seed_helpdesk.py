@@ -7,6 +7,10 @@ data/helpdesk/README.md), check it, then seed:
     python scripts/seed_helpdesk.py --preview   # check, and write the articles as Markdown to kb-preview/
     python scripts/seed_helpdesk.py             # check, then fill the bucket and BigQuery
 
+The full seed also makes an embedding (a list of numbers that stands for the meaning) of each
+article's title and steps, with Gemini, and stores it in course_kb_articles.embedding, so
+scripts/search_helpdesk.py can find articles by meaning ("my screen is black" -> broken laptop).
+
 In a notebook: %run ../../scripts/seed_helpdesk.py --check
 
 Running it again gives the same result: it replaces the course_ tables and the articles under
@@ -25,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "helpdesk"
 
 Category = Literal["IT", "HR", "Facilities"]
+EMBEDDING_SIZE = 768                                    # numbers per embedding
 
 
 class Link(BaseModel):
@@ -88,6 +93,39 @@ def load():
     return articles, contacts, tickets
 
 
+def embedding_text(article):
+    """What we embed for one article: the title and the resolution (the steps)."""
+    return article.title + "\n" + "\n".join(article.steps)
+
+
+def embed(texts, task_type):
+    """One embedding per text, with Gemini on Vertex AI.
+
+    task_type is RETRIEVAL_DOCUMENT for articles and RETRIEVAL_QUERY for a question: the model
+    makes slightly different vectors for each, which gives better matches.
+    """
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"],
+                          location=os.environ.get("GOOGLE_CLOUD_LOCATION", "europe-west4"))
+    model = os.environ.get("COURSE_EMBEDDING_MODEL", "gemini-embedding-001")
+    config = types.EmbedContentConfig(task_type=task_type, output_dimensionality=EMBEDDING_SIZE)
+    vectors = []
+    for text in texts:                                  # one text per call: works with every embedding model
+        response = client.models.embed_content(model=model, contents=text, config=config)
+        vectors.append(list(response.embeddings[0].values))
+    return vectors
+
+
+def dataset_of(client):
+    """COURSE_BQ_DATASET as "project.dataset" (it may be given as just "dataset")."""
+    dataset_id = os.environ["COURSE_BQ_DATASET"]
+    if "." not in dataset_id:
+        dataset_id = f"{client.project}.{dataset_id}"
+    return dataset_id
+
+
 def to_markdown(article, contact):
     """One article as a Markdown file, with the contact written out, so the file stands on its own."""
     lines = [f"# {article.title}", "",
@@ -124,9 +162,9 @@ def seed_bigquery(articles, contacts, tickets, prefix):
     from google.cloud import bigquery
 
     client = bigquery.Client()
-    dataset_id = os.environ["COURSE_BQ_DATASET"]                    # "dataset" or "project.dataset"
-    if "." not in dataset_id:
-        dataset_id = f"{client.project}.{dataset_id}"
+    dataset_id = dataset_of(client)
+    vectors = embed([embedding_text(a) for a in articles], "RETRIEVAL_DOCUMENT")
+    print(f"Gemini: {len(vectors)} embeddings of {EMBEDDING_SIZE} numbers")
 
     def field(name, kind, mode="NULLABLE"):
         return bigquery.SchemaField(name, kind, mode=mode)
@@ -135,10 +173,11 @@ def seed_bigquery(articles, contacts, tickets, prefix):
         "course_kb_articles": (
             [field("id", "STRING"), field("title", "STRING"), field("category", "STRING"),
              field("tags", "STRING", "REPEATED"), field("summary", "STRING"), field("contact_topic", "STRING"),
-             field("file", "STRING"), field("updated_on", "DATE")],
+             field("file", "STRING"), field("updated_on", "DATE"), field("embedding", "FLOAT64", "REPEATED")],
             [{"id": a.id, "title": a.title, "category": a.category, "tags": a.tags, "summary": a.summary,
-              "contact_topic": a.contact_topic, "file": f"{prefix}{a.id}.md", "updated_on": a.updated_on.isoformat()}
-             for a in articles]),
+              "contact_topic": a.contact_topic, "file": f"{prefix}{a.id}.md", "updated_on": a.updated_on.isoformat(),
+              "embedding": vector}
+             for a, vector in zip(articles, vectors)]),
         "course_contacts": (
             [field(name, "STRING") for name in Contact.model_fields],
             [c.model_dump(mode="json") for c in contacts]),

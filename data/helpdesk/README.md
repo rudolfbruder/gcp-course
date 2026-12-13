@@ -30,7 +30,7 @@ Good demo questions (one sentence, several tools):
 
 | File | What | Goes to |
 |---|---|---|
-| `articles.json` | Help articles: title, category, tags, summary, steps, contact, links | The bucket, as one Markdown file per article (`course/kb/<id>.md`), and the table `course_kb_articles` (for searching) |
+| `articles.json` | Help articles: title, category, tags, summary, steps, contact, links | The bucket, as one Markdown file per article (`course/kb/<id>.md`), and the table `course_kb_articles` with an embedding for search by meaning |
 | `contacts.json` | Teams and desks: where, when, phone, email, URL | The table `course_contacts` |
 | `tickets.json` | Example tickets | The table `course_tickets` |
 
@@ -49,6 +49,22 @@ python scripts/seed_helpdesk.py             # fill the bucket and BigQuery (need
 ```
 Running it again replaces only the `course_` tables and the files under `COURSE_KB_PREFIX`.
 
+## Search by meaning
+
+The full seed also stores an **embedding** of each article's title and steps (the resolution)
+in `course_kb_articles.embedding`: 768 numbers from Gemini (`COURSE_EMBEDDING_MODEL`, default
+`gemini-embedding-001`) that stand for the meaning. Then BigQuery `VECTOR_SEARCH` finds the
+articles nearest to a question, even without the same words:
+
+```bash
+python scripts/search_helpdesk.py "my screen is black"
+#   0.21  My laptop is broken  (course/kb/broken-laptop.md)
+```
+In a notebook: `sys.path.insert(0, "../../scripts")`, then `from search_helpdesk import search`.
+With 10 articles BigQuery compares the question with every row; a vector index
+(`CREATE VECTOR INDEX`) only pays off for thousands of rows. Check that the embedding model is
+available in your region.
+
 ## Update the data with your own material (Copilot)
 
 1. Open the repository in VS Code with GitHub Copilot.
@@ -64,7 +80,7 @@ Where each step runs, when the laptop cannot reach the cloud project (as with Vi
 |---|---|
 | Copilot rewrites the JSON, `--check`, `python -m unittest` | Laptop (needs only `pydantic`, no login) |
 | Commit and push | Laptop |
-| `git pull`, then `python scripts/seed_helpdesk.py` | Workbench (JupyterLab terminal) |
+| `git pull`, then `python scripts/seed_helpdesk.py` and `scripts/search_helpdesk.py` | Workbench (JupyterLab terminal) |
 
 **Real company content stays inside the company.** Once the JSON has real articles, contacts or
 names, keep it only in the company's own repository (for example Azure Repos) and never push it
