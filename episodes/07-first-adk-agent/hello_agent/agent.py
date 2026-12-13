@@ -1,4 +1,4 @@
-"""Episode 6: the smallest ADK agent.
+"""Episode 7: the smallest ADK agent.
 
 Run it from the folder episodes/04-first-adk-agent:
     adk run hello_agent      # chat in the terminal

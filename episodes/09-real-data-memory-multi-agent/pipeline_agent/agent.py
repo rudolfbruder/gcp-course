@@ -1,4 +1,4 @@
-"""Episode 8: two agents in a row. The first writes, the second reviews.
+"""Episode 9: two agents in a row. The first writes, the second reviews.
 
 output_key saves an agent's answer in the session state; {draft} puts it into the next instruction.
 Run from episodes/15-multi-agent:  adk run pipeline_agent

@@ -1,4 +1,4 @@
-# 9. Coding with AI: Copilot, skills, MCP, spec first
+# 10. Coding with AI: Copilot, skills, MCP, spec first
 
 Let an AI assistant write code with you, with the right instructions, skills and documentation.
 

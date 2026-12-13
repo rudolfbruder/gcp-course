@@ -30,11 +30,12 @@ One folder per episode in `episodes/`: notes in `README.md`, notebooks next to i
 2. [First notebook and packages](episodes/02-first-notebook-and-packages/): Run Python in a notebook, then install the packages for the course.
 3. [Login, project, settings and secrets](episodes/03-login-settings-secrets/): Who the code runs as, in which project and region, and where settings and secrets live.
 4. [Data: Cloud Storage and BigQuery](episodes/04-data-storage-and-bigquery/): Files in a bucket, then a small project tracker in BigQuery.
-5. [Gemini from Python](episodes/05-gemini-from-python/): A clean call to the Gemini web API, then the same with Google's `google-genai` package and what it adds.
-6. [First ADK agent, with tools and instructions in files](episodes/06-first-adk-agent/): The smallest agent, then tools, then the instruction moved into a file.
-7. [Debugging and testing agents](episodes/07-debugging-and-testing-agents/): See what the agent does (`adk web`), and test it without the cloud.
-8. [Agents with real data, memory, and several agents](episodes/08-real-data-memory-multi-agent/): Tools that read our data, what an agent remembers, and agents working in a row.
-9. [Coding with AI: Copilot, skills, MCP, spec first](episodes/09-coding-with-ai/): Let an AI assistant write code with you, with the right instructions, skills and documentation.
+5. [Gemini from Python](episodes/05-gemini-from-python/): First a clean call to the Gemini web API, with nothing but `requests`. Then the same with Google's package `google-genai`, to show what the package does for us.
+6. [Structured JSON output](episodes/06-structured-output/): Answers that code can read: always the same fields, with the right types.
+7. [First ADK agent, with tools and instructions in files](episodes/07-first-adk-agent/): The smallest agent, then tools, then the instruction moved into a file.
+8. [Debugging and testing agents](episodes/08-debugging-and-testing-agents/): See what the agent does (`adk web`), and test it without the cloud.
+9. [Agents with real data, memory, and several agents](episodes/09-real-data-memory-multi-agent/): Tools that read our data, what an agent remembers, and agents working in a row.
+10. [Coding with AI: Copilot, skills, MCP, spec first](episodes/10-coding-with-ai/): Let an AI assistant write code with you, with the right instructions, skills and documentation.
 
 Not in the course for now: **deployment** (Cloud Run, Agent Engine). We do not know the ING process for it yet.
 
