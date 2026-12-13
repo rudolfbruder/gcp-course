@@ -30,7 +30,7 @@ One folder per episode in `episodes/`: notes in `README.md`, notebooks next to i
 2. [First notebook and packages](episodes/02-first-notebook-and-packages/): Run Python in a notebook, then install the packages for the course.
 3. [Login, project, settings and secrets](episodes/03-login-settings-secrets/): Who the code runs as, in which project and region, and where settings and secrets live.
 4. [Data: Cloud Storage and BigQuery](episodes/04-data-storage-and-bigquery/): Files in a bucket, then a small project tracker in BigQuery.
-5. [Gemini from Python](episodes/05-gemini-from-python/): A direct call to Gemini, without a framework, so we see what ADK adds later.
+5. [Gemini from Python](episodes/05-gemini-from-python/): A clean call to the Gemini web API, then the same with Google's `google-genai` package and what it adds.
 6. [First ADK agent, with tools and instructions in files](episodes/06-first-adk-agent/): The smallest agent, then tools, then the instruction moved into a file.
 7. [Debugging and testing agents](episodes/07-debugging-and-testing-agents/): See what the agent does (`adk web`), and test it without the cloud.
 8. [Agents with real data, memory, and several agents](episodes/08-real-data-memory-multi-agent/): Tools that read our data, what an agent remembers, and agents working in a row.
