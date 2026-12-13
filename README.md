@@ -10,7 +10,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # fill in your project, region, bucket
 ```
-In Workbench, login is automatic (episode 05). On a laptop: `gcloud auth application-default login`.
+In Workbench, login is automatic (episode 3). On a laptop: `gcloud auth application-default login`.
 
 ## Running the examples
 
@@ -24,53 +24,24 @@ In Workbench, login is automatic (episode 05). On a laptop: `gcloud auth applica
 
 ## Episodes
 
-One folder per episode in `episodes/`: notes in `README.md`, a notebook next to it (agents in their own folder). Each README also says which earlier episodes it needs.
+One folder per episode in `episodes/`: notes in `README.md`, notebooks next to it (numbered in reading order), agents in their own folder.
 
-### Done or planned
+1. [Vista and Workbench](episodes/01-vista-and-workbench/): What Vista is, what a Workbench machine is, and how JupyterLab sits on top of it.
+2. [First notebook and packages](episodes/02-first-notebook-and-packages/): Run Python in a notebook, then install the packages for the course.
+3. [Login, project, settings and secrets](episodes/03-login-settings-secrets/): Who the code runs as, in which project and region, and where settings and secrets live.
+4. [Data: Cloud Storage and BigQuery](episodes/04-data-storage-and-bigquery/): Files in a bucket, then a small project tracker in BigQuery.
+5. [Gemini from Python](episodes/05-gemini-from-python/): A direct call to Gemini, without a framework, so we see what ADK adds later.
+6. [First ADK agent, with tools and instructions in files](episodes/06-first-adk-agent/): The smallest agent, then tools, then the instruction moved into a file.
+7. [Debugging and testing agents](episodes/07-debugging-and-testing-agents/): See what the agent does (`adk web`), and test it without the cloud.
+8. [Agents with real data, memory, and several agents](episodes/08-real-data-memory-multi-agent/): Tools that read our data, what an agent remembers, and agents working in a row.
+9. [Coding with AI: Copilot, skills, MCP, spec first](episodes/09-coding-with-ai/): Let an AI assistant write code with you, with the right instructions, skills and documentation.
+10. [From notebook to reusable code](episodes/10-notebook-to-code/): Move logic out of notebooks into modules that notebooks, scripts and tests all use. No deployment: we do not have an ING process for it yet.
+11. [Security, cost and guardrails in a bank](episodes/11-security-cost-guardrails/): What must never leave the platform, how to keep costs down, and checks that stop mistakes.
+12. [Capstone: mini-KCT end to end](episodes/12-capstone-mini-kct/): Everything together in one small project.
 
-- [1. Introduction to Vista](episodes/01-introduction/)
-- [2. Hello world in Python in Jupyter](episodes/02-hello-world/)
-- [3. How to get packages](episodes/03-packages/)
-- [4. First agent in ADK](episodes/04-first-adk-agent/)
+Not in the course for now: **deployment** (Cloud Run, Agent Engine). We do not know the ING process for it yet.
 
-### Basics
-
-- [5. Auth and project setup](episodes/05-auth-and-project/)
-- [6. Secrets and configuration](episodes/06-secrets-and-config/)
-- [7. Cloud Storage from Python](episodes/07-cloud-storage/)
-- [8. BigQuery from Python](episodes/08-bigquery/)
-- [9. A plain Gemini call without ADK](episodes/09-plain-gemini-call/)
-
-### ADK series
-
-- [10. Agent with tools](episodes/10-agent-with-tools/)
-- [11. Instructions in files](episodes/11-instructions-in-files/)
-- [12. Debugging with adk web](episodes/12-adk-web/)
-- [13. Agent with real data](episodes/13-agent-with-real-data/)
-- [14. Testing agents without the cloud](episodes/14-testing-agents/)
-- [15. Multi-agent](episodes/15-multi-agent/)
-- [16. Sessions, state and memory](episodes/16-sessions-and-memory/)
-
-### Agentic coding
-
-- [17. Copilot agent mode basics](episodes/17-copilot-agent-mode/)
-- [18. Skills](episodes/18-skills/)
-- [19. MCP](episodes/19-mcp/)
-- [20. Spec first, then code](episodes/20-spec-first/)
-- [21. Guardrails in a bank](episodes/21-guardrails/)
-
-### To production
-
-- [22. From notebook to app](episodes/22-notebook-to-app/)
-- [23. Deploy](episodes/23-deploy/)
-- [24. Cost, quotas and logging](episodes/24-cost-and-logging/)
-- [25. Data security in a bank](episodes/25-data-security/)
-
-### Capstone
-
-- [26. Capstone: mini-KCT end to end](episodes/26-capstone-mini-kct/)
-
-### Extras
+### Extras (later)
 
 - Evaluation with `adk eval` and golden test sets.
 - Grounded answers with citations that code checks (as KCT verifies its quotes).
