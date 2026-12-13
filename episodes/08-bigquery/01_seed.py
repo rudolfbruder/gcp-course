@@ -1,7 +1,8 @@
-"""Episode 08, step 1: the seeder. Creates our own dataset and a table of fake bank transactions.
+"""Episode 08, step 1: the seeder. Fills a table of fake bank transactions in our dataset.
 
-Run it first. It can be run again at any time: it replaces the table with the same fake rows.
-Everything stays in your project and in COURSE_BQ_LOCATION (EU by default).
+The dataset already exists (we may not create datasets); the seeder only makes the table
+course_transactions in it. Run it first. It can be run again at any time: it replaces only
+that table, with the same fake rows. The table is in the dataset's location.
 """
 import os
 import random
@@ -12,13 +13,14 @@ from google.cloud import bigquery
 
 load_dotenv()
 client = bigquery.Client()
-dataset_id = f"{client.project}.{os.environ['COURSE_BQ_DATASET']}"
-table_id = f"{dataset_id}.transactions"
+dataset_id = os.environ["COURSE_BQ_DATASET"]          # "dataset" or "project.dataset"
+if "." not in dataset_id:
+    dataset_id = f"{client.project}.{dataset_id}"
+table_id = f"{dataset_id}.course_transactions"   # course_ prefix: never touch other tables
 
-# 1. The dataset (a folder for tables), made only if it is missing
-dataset = bigquery.Dataset(dataset_id)
-dataset.location = os.environ.get("COURSE_BQ_LOCATION", "EU")
-client.create_dataset(dataset, exists_ok=True)
+# 1. The dataset must exist; we only check it and show where it is
+dataset = client.get_dataset(dataset_id)            # fails with NotFound if the name is wrong
+print(f"Using dataset {dataset_id} in {dataset.location}")
 
 # 2. Fake rows. The same seed gives the same rows every time.
 fake = random.Random(42)
@@ -35,7 +37,7 @@ for number in range(1, 201):
         "booked_on": (date(2026, 1, 1) + timedelta(days=fake.randrange(365))).isoformat(),
     })
 
-# 3. Load them, replacing the table if it is already there
+# 3. Load them, replacing our table if it is already there
 schema = [
     bigquery.SchemaField("id", "INTEGER"),
     bigquery.SchemaField("customer", "STRING"),

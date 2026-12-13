@@ -1,6 +1,6 @@
 # Episode 08, step 4: the %%bigquery cell magic (notebooks only)
 
-Needs the table from `01_seed.py`. Replace `my-project.course` with your project and dataset.
+Needs the table from `01_seed.py`. Replace `my-project.my_dataset` with your project and dataset.
 
 ```
 %load_ext bigquery_magics
@@ -10,7 +10,7 @@ Needs the table from `01_seed.py`. Replace `my-project.course` with your project
 ```
 %%bigquery df
 SELECT country, COUNT(*) AS transactions, SUM(amount) AS total
-FROM `my-project.course.transactions`
+FROM `my-project.my_dataset.course_transactions`
 GROUP BY country
 ORDER BY total DESC
 ```

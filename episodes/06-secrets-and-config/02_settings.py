@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT_ENV, env_prefix="COURSE_", extra="ignore")
 
     bucket: str
-    bq_dataset: str = "course"
+    bq_dataset: str               # the dataset you were given; it must exist
     model: str = "gemini-2.5-flash"
 
 

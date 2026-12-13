@@ -6,7 +6,10 @@ from google.cloud import bigquery
 
 load_dotenv()
 client = bigquery.Client()
-table_id = f"{client.project}.{os.environ['COURSE_BQ_DATASET']}.transactions"
+dataset_id = os.environ["COURSE_BQ_DATASET"]          # "dataset" or "project.dataset"
+if "." not in dataset_id:
+    dataset_id = f"{client.project}.{dataset_id}"
+table_id = f"{dataset_id}.course_transactions"
 
 sql = f"""
     SELECT country, COUNT(*) AS transactions, SUM(amount) AS total
