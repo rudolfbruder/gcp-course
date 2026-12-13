@@ -1,0 +1,5 @@
+# 26. Capstone: mini-KCT end to end
+
+## What to show
+- A PDF in a bucket, parsed; an agent answers a control question with quoted evidence; the result
+  goes to BigQuery.
