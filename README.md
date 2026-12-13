@@ -12,6 +12,12 @@ cp .env.example .env        # fill in your project, region, bucket
 ```
 In Workbench, login is automatic (episode 3). On a laptop: `gcloud auth application-default login`.
 
+## The example: a help desk for employees
+
+From episode 4 on, the examples build one thing: a help desk agent that answers employee
+questions (printer, laptop, leave, desks, badges). Articles live in the bucket; contacts and
+tickets live in BigQuery. The fake data and its seeder: [`data/helpdesk/`](data/helpdesk/).
+
 ## Running the examples
 
 - Each episode has a notebook (`.ipynb`): open it in JupyterLab and run the cells from the top.

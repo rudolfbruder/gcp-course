@@ -1,0 +1,252 @@
+[
+  {
+    "id": "printer-not-working",
+    "title": "The printer does not work",
+    "category": "IT",
+    "tags": [
+      "printer",
+      "print",
+      "paper jam",
+      "toner"
+    ],
+    "summary": "What to try when you cannot print, and where to get help.",
+    "steps": [
+      "Check that you picked a printer called EXC-PRINT-<floor> (for example EXC-PRINT-A3).",
+      "Badge in at the printer: print jobs wait there for 24 hours.",
+      "Paper jam: open the front door, pull the paper out slowly, close the door.",
+      "Still nothing: restart your laptop and send the job again.",
+      "Broken printer or empty toner: report it to the service desk and use the printer on the next floor."
+    ],
+    "contact_topic": "service-desk",
+    "links": [
+      {
+        "title": "Printer list per floor",
+        "url": "https://intranet.example.com/it/printers"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "broken-laptop",
+    "title": "My laptop is broken",
+    "category": "IT",
+    "tags": [
+      "laptop",
+      "screen",
+      "battery",
+      "coffee",
+      "does not start"
+    ],
+    "summary": "Broken screen, laptop does not start, or liquid on the keyboard.",
+    "steps": [
+      "Liquid on the keyboard: switch the laptop off at once and unplug it. Do not dry it with a hair dryer.",
+      "Does not start: plug in the charger for 15 minutes, then hold the power button for 20 seconds.",
+      "Create an IT ticket with what happened and how urgent it is.",
+      "Bring the laptop to the service desk. You get a loan laptop the same day if you need one.",
+      "Your files are in OneDrive, so nothing is lost."
+    ],
+    "contact_topic": "service-desk",
+    "links": [
+      {
+        "title": "Loan laptops",
+        "url": "https://intranet.example.com/it/loan-laptop"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "request-headset",
+    "title": "Request a headset, mouse, keyboard or monitor",
+    "category": "IT",
+    "tags": [
+      "headset",
+      "mouse",
+      "keyboard",
+      "monitor",
+      "hardware",
+      "order"
+    ],
+    "summary": "How to get standard accessories for your workplace.",
+    "steps": [
+      "Standard accessories are free: one headset, one mouse, one keyboard, and one monitor for home.",
+      "Create an IT ticket with the item and your building and floor.",
+      "Pick it up at the service desk within 3 working days; you get an email when it is ready.",
+      "Special items (for example an ergonomic mouse) need your manager's approval in the ticket."
+    ],
+    "contact_topic": "service-desk",
+    "links": [
+      {
+        "title": "Accessories catalogue",
+        "url": "https://intranet.example.com/it/accessories"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "password-reset",
+    "title": "I forgot my password or my account is locked",
+    "category": "IT",
+    "tags": [
+      "password",
+      "locked",
+      "login",
+      "account"
+    ],
+    "summary": "Reset your password yourself, or get help.",
+    "steps": [
+      "Go to the self-service password page from your phone or another computer.",
+      "Confirm with your MFA app and choose a new password (at least 14 characters).",
+      "Locked after too many attempts: wait 15 minutes, then try again.",
+      "Still locked: call the service desk; they will check who you are first."
+    ],
+    "contact_topic": "service-desk",
+    "links": [
+      {
+        "title": "Self-service password reset",
+        "url": "https://intranet.example.com/it/password"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "lost-laptop-or-phone",
+    "title": "I lost my laptop or phone",
+    "category": "IT",
+    "tags": [
+      "lost",
+      "stolen",
+      "laptop",
+      "phone",
+      "theft"
+    ],
+    "summary": "Lost or stolen company devices are a security incident.",
+    "steps": [
+      "Call the security team at once, day or night.",
+      "Create an urgent IT ticket for a new device.",
+      "If it was stolen, report it to the police and add the report number to the ticket."
+    ],
+    "contact_topic": "security-team",
+    "links": [],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "annual-leave",
+    "title": "Request annual leave",
+    "category": "HR",
+    "tags": [
+      "leave",
+      "holiday",
+      "vacation",
+      "days off"
+    ],
+    "summary": "How to request days off and see how many you have left.",
+    "steps": [
+      "Open the HR portal and choose Leave, then New request.",
+      "Pick the days; the portal shows how many days you have left.",
+      "Your manager approves in the portal; you get an email.",
+      "Request leave of more than two weeks at least one month ahead."
+    ],
+    "contact_topic": "hr-desk",
+    "links": [
+      {
+        "title": "HR portal",
+        "url": "https://intranet.example.com/hr/portal"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "sick-leave",
+    "title": "I am sick",
+    "category": "HR",
+    "tags": [
+      "sick",
+      "ill",
+      "illness",
+      "doctor"
+    ],
+    "summary": "Who to tell when you are sick, and when.",
+    "steps": [
+      "Tell your manager by phone or Teams before 9:00 on your first sick day.",
+      "Register the sick day in the HR portal the same day.",
+      "When you are better, register that you are back in the HR portal."
+    ],
+    "contact_topic": "hr-desk",
+    "links": [
+      {
+        "title": "HR portal",
+        "url": "https://intranet.example.com/hr/portal"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "book-a-desk",
+    "title": "Book a desk or meeting room",
+    "category": "Facilities",
+    "tags": [
+      "desk",
+      "meeting room",
+      "book",
+      "reservation"
+    ],
+    "summary": "How to book a place to work or meet.",
+    "steps": [
+      "Open the booking app or the booking page on the intranet.",
+      "Pick the building, floor and time; meeting rooms show their size.",
+      "Check in within 30 minutes, or the booking is cancelled."
+    ],
+    "contact_topic": "facility-desk",
+    "links": [
+      {
+        "title": "Booking page",
+        "url": "https://intranet.example.com/facilities/booking"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "badge-problems",
+    "title": "My badge does not work or is lost",
+    "category": "Facilities",
+    "tags": [
+      "badge",
+      "access card",
+      "door",
+      "lost"
+    ],
+    "summary": "Badge problems and lost badges.",
+    "steps": [
+      "Badge does not open doors: go to the reception, they test it.",
+      "Lost badge: tell the facility desk at once so they can block it.",
+      "You get a new badge at the reception the next working day; bring an ID."
+    ],
+    "contact_topic": "facility-desk",
+    "links": [],
+    "updated_on": "2026-12-01"
+  },
+  {
+    "id": "register-visitor",
+    "title": "Register a visitor",
+    "category": "Facilities",
+    "tags": [
+      "visitor",
+      "guest",
+      "reception"
+    ],
+    "summary": "How to invite a guest to the office.",
+    "steps": [
+      "Register your guest on the visitors page at least one day ahead.",
+      "Your guest gets an email with a QR code.",
+      "Pick up your guest at the reception; guests may not walk around alone."
+    ],
+    "contact_topic": "reception",
+    "links": [
+      {
+        "title": "Visitors page",
+        "url": "https://intranet.example.com/facilities/visitors"
+      }
+    ],
+    "updated_on": "2026-12-01"
+  }
+]

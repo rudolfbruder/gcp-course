@@ -1,0 +1,72 @@
+[
+  {
+    "topic": "service-desk",
+    "name": "IT Service Desk",
+    "category": "IT",
+    "location": "Building A, ground floor",
+    "hours": "Mon-Fri 08:00-18:00",
+    "phone": "ext. 1000",
+    "email": "servicedesk@example.com",
+    "url": "https://intranet.example.com/it/service-desk"
+  },
+  {
+    "topic": "security-team",
+    "name": "Security Team",
+    "category": "IT",
+    "location": "Building B, floor 2",
+    "hours": "24/7 by phone",
+    "phone": "ext. 1111",
+    "email": "security@example.com",
+    "url": "https://intranet.example.com/security"
+  },
+  {
+    "topic": "hr-desk",
+    "name": "HR Desk",
+    "category": "HR",
+    "location": "Building A, floor 1",
+    "hours": "Mon-Fri 09:00-17:00",
+    "phone": "ext. 2000",
+    "email": "hr@example.com",
+    "url": "https://intranet.example.com/hr"
+  },
+  {
+    "topic": "facility-desk",
+    "name": "Facility Desk",
+    "category": "Facilities",
+    "location": "Building A, ground floor",
+    "hours": "Mon-Fri 07:30-18:00",
+    "phone": "ext. 3000",
+    "email": "facilities@example.com",
+    "url": "https://intranet.example.com/facilities"
+  },
+  {
+    "topic": "reception",
+    "name": "Reception",
+    "category": "Facilities",
+    "location": "Building A, main entrance",
+    "hours": "Mon-Fri 07:00-19:00",
+    "phone": "ext. 3001",
+    "email": "reception@example.com",
+    "url": "https://intranet.example.com/facilities/reception"
+  },
+  {
+    "topic": "canteen",
+    "name": "Canteen",
+    "category": "Facilities",
+    "location": "Building B, ground floor",
+    "hours": "Mon-Fri 11:30-14:00",
+    "phone": "ext. 3002",
+    "email": "canteen@example.com",
+    "url": "https://intranet.example.com/facilities/canteen"
+  },
+  {
+    "topic": "lost-and-found",
+    "name": "Lost and Found",
+    "category": "Facilities",
+    "location": "Reception, Building A",
+    "hours": "Mon-Fri 07:00-19:00",
+    "phone": "ext. 3001",
+    "email": "reception@example.com",
+    "url": "https://intranet.example.com/facilities/lost-and-found"
+  }
+]
