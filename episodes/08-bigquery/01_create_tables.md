@@ -56,4 +56,4 @@ CREATE TABLE IF NOT EXISTS my_dataset.course_tasks (
 );
 ```
 
-Then go on with `02_insert_rows.sql`.
+Then go on with `02_insert_rows.ipynb`.

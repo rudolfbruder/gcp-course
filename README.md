@@ -12,6 +12,16 @@ cp .env.example .env        # fill in your project, region, bucket
 ```
 In Workbench, login is automatic (episode 05). On a laptop: `gcloud auth application-default login`.
 
+## Running the examples
+
+- **In the terminal**: `python episodes/08-bigquery/03_list_projects.py`.
+- **In Jupyter**: paste the whole `.py` file into one cell and run it. The scripts have their
+  inputs as variables at the top (for example `NAME = ...`), so change them there.
+  One exception: `episodes/04-first-adk-agent/02_run_agent.py`: in a notebook, replace the last
+  line with `await ask("Hello!")`, because Jupyter already runs an async loop.
+- `.env` is found from the folder you are in, upwards, so start inside the repository.
+- Notebooks (`.ipynb`) open directly in JupyterLab.
+
 ## Episodes
 
 One folder per episode in `episodes/`: notes in `README.md`, example scripts next to it, numbered in reading order (`01_`, `02_`, ...). Agent folders keep plain names, because ADK and Python imports need them; each README says where they fit. Each README also says which earlier episodes it needs.

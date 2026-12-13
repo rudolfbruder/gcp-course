@@ -1,22 +1,21 @@
 """Episode 08, step 4: add a project from Python.
 
-Usage: python 04_add_project.py "New project name" Alice
+Change NAME and OWNER below, then run it: python 04_add_project.py
+(or paste the whole file into a notebook cell).
 
 The values go in as query parameters (@name, @owner), never pasted into the SQL text:
 that keeps quotes in names working and stops SQL injection.
 BigQuery has no automatic ids, so the next id is the biggest id + 1.
 """
 import os
-import sys
 
 from dotenv import load_dotenv
 from google.cloud import bigquery
 
+NAME = "New course project"   # <- change these two
+OWNER = "Alice"
+
 load_dotenv()
-if len(sys.argv) != 3:
-    print('Usage: python 04_add_project.py "Project name" Owner')
-    raise SystemExit(1)
-name, owner = sys.argv[1], sys.argv[2]
 
 client = bigquery.Client()
 dataset_id = os.environ["COURSE_BQ_DATASET"]
@@ -29,9 +28,9 @@ sql = f"""
     FROM `{dataset_id}.course_projects`
 """
 config = bigquery.QueryJobConfig(query_parameters=[
-    bigquery.ScalarQueryParameter("name", "STRING", name),
-    bigquery.ScalarQueryParameter("owner", "STRING", owner),
+    bigquery.ScalarQueryParameter("name", "STRING", NAME),
+    bigquery.ScalarQueryParameter("owner", "STRING", OWNER),
 ])
 job = client.query(sql, job_config=config)
 job.result()                                        # wait until it is done
-print(f"Added project {name!r} for {owner} ({job.num_dml_affected_rows} row)")
+print(f"Added project {NAME!r} for {OWNER} ({job.num_dml_affected_rows} row)")
